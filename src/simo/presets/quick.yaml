@@ -1,0 +1,11 @@
+# Fast test preset with small parameters
+numsims: 5
+root: 100
+seed: 42
+tree: "(A:0.1,B:0.1);"
+insertion_rate: 0.05
+deletion_rate: 0.05
+truncate: 20
+zipfalpha: 1.5
+sequence_type: protein
+loglevel: WARNING

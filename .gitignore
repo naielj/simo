@@ -1,0 +1,33 @@
+# Git ignore rules for SIMO: environments, caches, and generated simulation output.
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Environments and tooling caches
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Editors and OS files
+.idea/
+.vscode/
+.DS_Store
+
+# Agent tooling
+.claude/
+
+# Generated output
+output/
+results/
+logs/
+validation/results/
+*.fasta
+*.prof

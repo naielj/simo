@@ -1,0 +1,11 @@
+# Large-scale simulation (1000 sims, 5000 root length)
+numsims: 1000
+root: 5000
+seed: 42
+tree: "(((A:0.1,B:0.2):0.3,C:0.15):0.2,(D:0.25,E:0.1):0.1);"
+insertion_rate: 0.1
+deletion_rate: 0.1
+truncate: 50
+zipfalpha: 1.7
+sequence_type: protein
+loglevel: INFO

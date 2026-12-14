@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "simo"
+version = "0.1.0"
+description = "A package for simulating sequence evolution"
+license = "GPL-3.0-or-later"
+authors = [{name = "Naiel Jabareen", email = "157579198+naielj@users.noreply.github.com"}]
+requires-python = ">=3.10"
+dependencies = [
+    "click>=8.3.1",
+    "dendropy>=5.0.8",
+    "numpy",
+    "pyyaml>=6.0",
+    "scipy",
+]
+
+[project.urls]
+Repository = "https://github.com/naielj/simo"
+Issues = "https://github.com/naielj/simo/issues"
+
+[project.scripts]
+simo = "simo.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.package-data]
+simo = ["presets/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+markers = [
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+    "statistical: marks tests as statistical/probabilistic validation (deselect with '-m \"not statistical\"')",
+    "performance: marks tests as performance benchmarks (deselect with '-m \"not performance\"')",
+    "audit: marks correctness audit tests (deselect with '-m \"not audit\"')",
+]
+addopts = "-m 'not statistical and not performance and not audit and not slow'"
+
+[tool.coverage.run]
+source = ["src/simo"]
+branch = true
+omit = [
+    "*/tests/*",
+    "*/__pycache__/*",
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "if TYPE_CHECKING:",
+    "raise NotImplementedError",
+]
+show_missing = true
+skip_covered = false
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.5.1",
+    "pytest>=8.3.5",
+    "pytest-cov>=7.0.0",
+]
